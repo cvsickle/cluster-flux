@@ -9,6 +9,7 @@ ARG HELM_VERSION=4.2.0
 ARG K9S_VERSION=0.51.0
 ARG CNPG_VERSION=1.29.1
 ARG LONGHORNCTL_VERSION=1.12.1
+ARG AGE_VERSION=1.4.0
 ARG SOPS_VERSION=3.13.3
 # ─────────────────────────────────────────────────────────────
 
@@ -57,6 +58,12 @@ RUN curl -fsSL \
     "https://github.com/longhorn/cli/releases/download/v${LONGHORNCTL_VERSION}/longhornctl-linux-${TARGETARCH}" \
     -o /usr/local/bin/longhornctl \
     && chmod +x /usr/local/bin/longhornctl
+
+# ── age ───────────────────────────────────────────────────────
+RUN curl -fsSL \
+    "https://github.com/FiloSottile/age/releases/download/v${AGE_VERSION}/age-v${AGE_VERSION}-linux-${TARGETARCH}.tar.gz" \
+    | tar -xz -C /usr/local/bin --strip-components=1 age/age age/age-keygen \
+    && chmod +x /usr/local/bin/age /usr/local/bin/age-keygen
 
 # ── sops ──────────────────────────────────────────────────────
 RUN curl -fsSL \
