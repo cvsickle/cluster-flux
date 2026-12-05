@@ -1,6 +1,6 @@
 # Flux CD Deployment
 
-This repository is a Flux CD deployment for a k3s cluster, running on three Beelink Mini PC's. One k3s server node and one k3s worker node on each host. If you're reading this, and you're not the owner of this particular cluster, you really shouldn't try to use this repository directly. Feel free to reference the deployment strategy and specifics, but don't try to use them unless you know what you're doing.
+This repository is a Flux CD deployment for my k3s cluster.
 
 - Github: [https://github.com/cvsickle/cluster-flux](https://github.com/cvsickle/cluster-flux)
 - Codeberg: [https://codeberg.org/cvsickle/cluster-flux](https://codeberg.org/cvsickle/cluster-flux)
@@ -68,6 +68,7 @@ This repo uses two dev container defined in the `.devcontainer` directory. The c
 - flux
 - k9s
 - longhornctl
+- age
 - sops
 
 ### The `admin` container
@@ -117,6 +118,10 @@ flux check
 # double verify
 kubectl get pods -n flux-system
 ```
+
+## Secret Encryption
+
+This repo contains secrets encrypted using SOPS. See [sops](sops.md) for more information.
 
 ## Misc. Commands
 
