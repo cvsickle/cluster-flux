@@ -9,6 +9,8 @@ This cluster uses AGE keys to encrypt and decrypt secrets using SOPS. Each top-l
 
 These cluster secrets were created in the cluster outside of GitOps. See the [generalized setup](#generalized-setup) instructions below.
 
+---
+
 ## To encrypt a secret
 
 Create a normal Kubernetes secret.
@@ -29,6 +31,8 @@ rm secret.yaml
 
 Without specifying a public key, the `sops --encrypt` command will use the `.sops.yaml` configuration that corresponds to the directory in which the command is run.
 
+---
+
 ## Generalized setup
 
 SOPS and AGE are included in the dev container. To create an AGE key:
@@ -41,7 +45,7 @@ Pass that key into the cluster. This contains the private key, so DO NOT commit 
 
 ```bash
 cat age.agekey |
-kubectl create secret generic sops-age \
+kubectl create secret generic {secret_name} \
 --namespace=flux-system \
 --from-file=age.agekey=/dev/stdin
 ```
@@ -65,10 +69,12 @@ Finally, add the decryption block to the relevant Kustomization manifest.
   decryption:
     provider: sops
     secretRef:
-      name: sops-age
+      name: {secret_name}
 ```
 
 Once these changes are committed, Flux will now use SOPS to decrypt your SOPS encrypted secrets.
+
+---
 
 ## Encryption key rotation
 
