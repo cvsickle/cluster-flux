@@ -56,7 +56,10 @@ creation_rules:
     age: {PUBLIC_KEY}
 ```
 
-Finally, add the decryption block to the main Kustomization on the repository. By default, this is found in `./cluster/flux-system/gotk-sync.yaml`
+Finally, add the decryption block to the relevant Kustomization manifest.
+
+> [!NOTE]
+> Do not add this to the primary Flux-generated Kustomization (gotk-sync.yaml). This file is regenerated whenever Flux upgrades occur.
 
 ```yaml
   decryption:
