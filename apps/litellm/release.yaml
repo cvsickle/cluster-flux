@@ -63,11 +63,7 @@ spec:
         enabled: true
         maxUnavailable: 1
       startupProbe:
-        httpGet:
-          path: /health/readiness
-          port: http
         failureThreshold: 60
-        periodSeconds: 10
       # Service
       service:
         type: ClusterIP
