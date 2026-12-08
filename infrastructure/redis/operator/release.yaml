@@ -9,8 +9,15 @@ spec:
     kind: OCIRepository
     name: redis-operator
     namespace: redis-system
+  timeout: 10m
   values:
     replicas: 3
+    redisOperator:
+      strategy:
+        type: RollingUpdate
+        rollingUpdate:
+          maxSurge: 0
+          maxUnavailable: 1
     issuer:
       create: false
     featureGates:
