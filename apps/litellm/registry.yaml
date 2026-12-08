@@ -5,5 +5,5 @@ metadata:
   name: litellm
   namespace: flux-system
 spec:
-  image: ghcr.io/berriai/litellm-helm
+  image: ghcr.io/berriai/litellm/chart/litellm
   interval: 1h

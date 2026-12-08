@@ -12,63 +12,85 @@ spec:
     name: litellm
     namespace: litellm
   values:
+    # Single Deployment running the full proxy
+    monolith:
+      enabled: true
+      extraArgs:
+        - --config
+        - /app/config/litellm/config.yaml
+    # Keeps the Service name "litellm", which the IngressRoute targets
+    fullnameOverride: litellm
     # Migration
     migrationJob:
-      enabled: false
-    # High Availability
-    replicaCount: 2
-    affinity:
-      podAntiAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchExpressions:
-                - key: app.kubernetes.io/name
-                  operator: In
-                  values:
-                    - litellm
-                - key: batch.kubernetes.io/job-name
-                  operator: DoesNotExist
-            topologyKey: kubernetes.io/hostname
-    pdb:
       enabled: true
-      maxUnavailable: 1
-    startupProbe:
-      failureThreshold: 60
-    # Service
-    service:
-      type: ClusterIP
-      port: 4000
-    # Configuration
-    masterkeySecretName: litellm-master-key
-    masterkeySecretKey: LITELLM_MASTER_KEY
-    environmentSecrets:
-      - litellm-master-key
-      - anthropic-api-key
-      - xai-api-key
-    proxyConfigMap:
-      create: false
-      name: litellm
+    # Master key
+    masterKey:
+      secretName: litellm-master-key
+      secretKey: LITELLM_MASTER_KEY
+      generate: false
     # Database
-    db:
-      useExisting: true
-      deployStandalone: false
-      endpoint: cnpg-cluster-rw.cnpg-system.svc.cluster.local
-      database: litellm
-      secret:
-        name: cnpg-litellm-auth
-        usernameKey: username
-        passwordKey: password
-    # Disable built-in Redis
+    database:
+      writer:
+        host: cnpg-cluster-rw.cnpg-system.svc.cluster.local
+        dbname: litellm
+        passwordSecret:
+          name: cnpg-litellm-auth
+          usernameKey: username
+          passwordKey: password
+    # Redis (standalone, external to the chart)
     redis:
-      enabled: false
-    # Use Redis standalone
-    envVars:
-      REDIS_HOST: litellm-redis.litellm.svc.cluster.local
-      REDIS_PORT: "6379"
-    # Resource Limits
-    resources:
-      requests:
-        cpu: "200m"
-        memory: "512Mi"
-      limits:
-        memory: "1.5Gi"
+      host: litellm-redis.litellm.svc.cluster.local
+      port: 6379
+    # Gateway values configure the monolith pod
+    gateway:
+      # High availability
+      replicaCount: 2
+      hpa:
+        enabled: false
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app.kubernetes.io/name
+                    operator: In
+                    values:
+                      - litellm
+                  - key: batch.kubernetes.io/job-name
+                    operator: DoesNotExist
+              topologyKey: kubernetes.io/hostname
+      pdb:
+        enabled: true
+        maxUnavailable: 1
+      startupProbe:
+        httpGet:
+          path: /health/readiness
+          port: http
+        failureThreshold: 60
+        periodSeconds: 10
+      # Service
+      service:
+        type: ClusterIP
+        port: 4000
+      # Configuration
+      config:
+        create: false
+      volumes:
+        - name: litellm-config
+          configMap:
+            name: litellm
+      volumeMounts:
+        - name: litellm-config
+          mountPath: /app/config/litellm
+          readOnly: true
+      envSecrets:
+        - litellm-master-key
+        - anthropic-api-key
+        - xai-api-key
+      # Resources
+      resources:
+        requests:
+          cpu: "200m"
+          memory: "512Mi"
+        limits:
+          memory: "1.5Gi"

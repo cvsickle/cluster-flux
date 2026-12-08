@@ -5,6 +5,6 @@ metadata:
   namespace: litellm
 spec:
   interval: 5m
-  url: oci://ghcr.io/berriai/litellm-helm
+  url: oci://ghcr.io/berriai/litellm/chart/litellm
   ref:
-    semver: 1.110.4 # {"$imagepolicy": "flux-system:litellm:tag"}
+    semver: 1.112.3 # {"$imagepolicy": "flux-system:litellm:tag"}
