@@ -62,8 +62,6 @@ spec:
       pdb:
         enabled: true
         maxUnavailable: 1
-      startupProbe:
-        failureThreshold: 60
       # Service
       service:
         type: ClusterIP
