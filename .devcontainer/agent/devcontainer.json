@@ -1,7 +1,7 @@
 {
-  "name": "k3s Cluster Tools - Agent",
+  "name": "Agent",
   "runArgs": [
-    "--name=k3s-cluster-tools-agent"
+    "--name=${localWorkspaceFolderBasename}-agent"
   ],
   "build": {
     "dockerfile": "../Containerfile",

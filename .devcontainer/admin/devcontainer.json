@@ -1,7 +1,7 @@
 {
-  "name": "k3s Cluster Tools - Admin",
+  "name": "Admin",
   "runArgs": [
-    "--name=k3s-cluster-tools-admin"
+    "--name=${localWorkspaceFolderBasename}-admin"
   ],
   "build": {
     "dockerfile": "../Containerfile",
