@@ -4,7 +4,7 @@ kind: IngressRoute
 metadata:
   name: linkding
   namespace: linkding
-  annotations: 
+  annotations:
     kubernetes.io/ingress.class: traefik-local
 spec:
   entryPoints:
@@ -35,3 +35,16 @@ spec:
       middlewares:
         - name: default-headers
           namespace: default
+    - match: Host(`link.cvsickle.dev`)
+      kind: Rule
+      services:
+        - name: linkding
+          port: 9090
+          sticky:
+            cookie:
+              name: linkding_affinity_tunnel
+              httpOnly: true
+              secure: true
+      middlewares:
+        - name: tunnel-headers
+          namespace: cloudflared
