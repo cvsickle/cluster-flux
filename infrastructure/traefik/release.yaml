@@ -80,8 +80,8 @@ spec:
       enabled: true
     service:
       enabled: true
-      type: LoadBalancer
       annotations:
         metallb.io/loadBalancerIPs: 10.69.1.100
       spec:
+        type: LoadBalancer
         externalTrafficPolicy: Local
