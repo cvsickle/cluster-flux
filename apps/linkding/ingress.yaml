@@ -22,19 +22,6 @@ spec:
               name: linkding_affinity
               httpOnly: true
               secure: true
-    - match: Host(`link.cvsickle.com`)
-      kind: Rule
-      services:
-        - name: linkding
-          port: 9090
-          sticky:
-            cookie:
-              name: linkding_affinity_external
-              httpOnly: true
-              secure: true
-      middlewares:
-        - name: default-headers
-          namespace: default
     - match: Host(`link.cvsickle.dev`)
       kind: Rule
       services:
