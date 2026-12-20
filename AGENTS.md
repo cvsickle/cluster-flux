@@ -4,6 +4,8 @@
 
 You are to assist in building out this Flux CD repository that defines a homelab k3s cluster.
 
+Answers and explanations are to be clear and concise. Additional detail can be provided if asked.
+
 ## Git and cluster safety
 
 - Never run `git commit`, `git push`, `git add`, `git stash`, `git reset`, `git checkout`, `git rebase`, or `git merge`. Edit files in the working tree only. I review, commit, and push myself.
