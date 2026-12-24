@@ -27,10 +27,28 @@ data:
           thinking:
             type: adaptive
             display: summarized
+      - model_name: claude-sonnet-5-6
+        litellm_params:
+          model: anthropic/claude-sonnet-5-6
+          api_key: os.environ/ANTHROPIC_API_KEY
+          input_cost_per_token: 0.000002
+          output_cost_per_token: 0.000010
+          thinking:
+            type: adaptive
+            display: summarized
 
       - model_name: claude-opus-5-5
         litellm_params:
           model: anthropic/claude-opus-5-5
+          api_key: os.environ/ANTHROPIC_API_KEY
+          input_cost_per_token: 0.000004
+          output_cost_per_token: 0.000020
+          thinking:
+            type: adaptive
+            display: summarized
+      - model_name: claude-opus-5-6
+        litellm_params:
+          model: anthropic/claude-opus-5-6
           api_key: os.environ/ANTHROPIC_API_KEY
           input_cost_per_token: 0.000004
           output_cost_per_token: 0.000020
@@ -55,6 +73,31 @@ data:
             classification_mode: every_request
             return_raw_model_name: true
           complexity_router_default_model: claude-sonnet-5-5
+        model_info:
+          mode: chat
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          supports_vision: true
+          supports_reasoning: true
+          supports_function_calling: true
+          supports_prompt_caching: true
+      - model_name: claude-auto-5-6
+        litellm_params:
+          model: auto_router/complexity_router
+          complexity_router_config:
+            tiers:
+              SIMPLE: claude-haiku-5-5
+              MEDIUM: claude-sonnet-5-6
+              COMPLEX: claude-sonnet-5-6
+              REASONING: claude-opus-5-6
+            classifier_type: llm
+            classifier_llm_config:
+              model: llama3.2
+              timeout_ms: 5000
+            classifier_context_window_size: 0
+            classification_mode: every_request
+            return_raw_model_name: true
+          complexity_router_default_model: claude-sonnet-5-6
         model_info:
           mode: chat
           max_input_tokens: 1000000
