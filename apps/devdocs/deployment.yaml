@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devdocs
+  namespace: devdocs
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: devdocs
+  template:
+    metadata:
+      labels:
+        app: devdocs
+    spec:
+      containers:
+        - name: devdocs
+          image: ghcr.io/freecodecamp/devdocs:20261201-alpine # {"$imagepolicy": "flux-system:devdocs"}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9292
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+      restartPolicy: Always

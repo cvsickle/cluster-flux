@@ -1,0 +1,19 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: devdocs
+  namespace: devdocs
+  annotations:
+    kubernetes.io/ingress.class: traefik-local
+spec:
+  entryPoints:
+    - websecure
+  tls:
+    secretName: local-cvsickle-com-tls
+  routes:
+    - match: Host(`devdocs.local.cvsickle.com`)
+      kind: Rule
+      services:
+        - name: devdocs
+          port: 9292
