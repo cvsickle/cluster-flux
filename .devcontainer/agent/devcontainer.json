@@ -30,6 +30,12 @@
       "settings": {
         "shellcheck.enable": true,
         "editor.formatOnSave": true,
+        "vs-kubernetes": {
+          "vs-kubernetes.crd-code-completion": "enabled",
+          "disable-linters": [
+            "resource-limits"
+          ]
+        },
         "chat.useAgentsMdFile": true,
         "chat.tools.global.autoApprove": false,
         "chat.tools.terminal.autoApprove": {

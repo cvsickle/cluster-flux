@@ -42,6 +42,12 @@
       "settings": {
         "shellcheck.enable": true,
         "editor.formatOnSave": true,
+        "vs-kubernetes": {
+          "vs-kubernetes.crd-code-completion": "enabled",
+          "disable-linters": [
+            "resource-limits"
+          ]
+        },
         // Disables the chat agent, panel, and inline chat features
         "chat.disableAIFeatures": true,
         "chat.agent.enabled": false,
