@@ -22,8 +22,8 @@ spec:
             - containerPort: 9292
           resources:
             requests:
-              cpu: 25m
-              memory: 64Mi
+              cpu: 125m
+              memory: 256Mi
             limits:
-              memory: 128Mi
+              memory: 1Gi
       restartPolicy: Always
