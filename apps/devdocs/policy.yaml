@@ -1,0 +1,15 @@
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: devdocs
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: devdocs
+  filterTags:
+    pattern: '^(?P<date>\d{8})-alpine$'
+    extract: "$date"
+  policy:
+    numerical:
+      order: asc

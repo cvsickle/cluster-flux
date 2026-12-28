@@ -1,0 +1,9 @@
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: devdocs
+  namespace: flux-system
+spec:
+  image: ghcr.io/freecodecamp/devdocs
+  interval: 1h
