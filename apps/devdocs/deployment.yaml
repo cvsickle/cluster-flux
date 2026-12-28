@@ -20,10 +20,13 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9292
+          env:
+            - name: RACK_ENV
+              value: production
           resources:
             requests:
-              cpu: 125m
+              cpu: 150m
               memory: 256Mi
             limits:
-              memory: 1Gi
+              memory: 512Mi
       restartPolicy: Always
