@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: devdocs
-          image: ghcr.io/freecodecamp/devdocs:20261201-alpine # {"$imagepolicy": "flux-system:devdocs"}
+          image: ghcr.io/freecodecamp/devdocs:20270101-alpine # {"$imagepolicy": "flux-system:devdocs"}
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9292
